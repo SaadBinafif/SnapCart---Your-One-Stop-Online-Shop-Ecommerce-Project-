@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base::Layout(~{::section})}">
+<head>
+    <meta charset="UTF-8">
+    <title>My Cart | SnapCart</title>
+</head>
+<body>
+    <section>
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-12">
+                    <div class="card shadow cart-card">
+                        <div class="card-header bg-white border-0 text-center py-4">
+                            <h4 class="fw-bold" style="color: var(--primary);">
+                                <i class="fas fa-shopping-cart me-2"></i>My Shopping Cart
+                            </h4>
+                            
+                            <th:block th:if="${session.succMsg}">
+                                <div class="alert alert-success alert-dismissible fade show mt-3 mx-auto" style="max-width: 600px;" role="alert">
+                                    [[${session.succMsg}]]
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                                <th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+                            </th:block>
+                            <th:block th:if="${session.errorMsg}">
+                                <div class="alert alert-danger alert-dismissible fade show mt-3 mx-auto" style="max-width: 600px;" role="alert">
+                                    [[${session.errorMsg}]]
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                                <th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+                            </th:block>
+                        </div>
+                        
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th class="ps-4">#</th>
+                                            <th>Image</th>
+                                            <th>Product</th>
+                                            <th>Price</th>
+                                            <th class="text-center">Quantity</th>
+                                            <th class="text-end pe-4">Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="cart,c:${carts}">
+                                            <th class="ps-4">[[${c.count}]]</th>
+                                            <td>
+                                                <img th:src="@{'/images/product/'+${cart.product.image}}" 
+                                                     class="product-img"
+                                                     onerror="this.src='https://via.placeholder.com/70'">
+                                            </td>
+                                            <td>[[${cart.product.title}]]</td>
+                                            <td>&#8377;[[${#numbers.formatDecimal(cart.product.discountPrice, 1, 2)}]]</td>
+                                            <td class="text-center">
+                                                <div class="quantity-control">
+                                                    <a th:href="@{'/user/cartQuantityUpdate?sy=de&cid='+${cart.id}}" 
+                                                       class="quantity-btn">
+                                                        <i class="fas fa-minus"></i>
+                                                    </a>
+                                                    <span class="fw-bold">[[${cart.quantity}]]</span>
+                                                    <a th:href="@{'/user/cartQuantityUpdate?sy=in&cid='+${cart.id}}" 
+                                                       class="quantity-btn">
+                                                        <i class="fas fa-plus"></i>
+                                                    </a>
+                                                </div>
+                                            </td>
+                                            <td class="text-end pe-4">&#8377;[[${#numbers.formatDecimal(cart.totalPrice, 1, 2)}]]</td>
+                                        </tr>
+                                        <tr class="total-row">
+                                            <td colspan="4"></td>
+                                            <td class="text-center fw-bold">Total</td>
+                                            <td class="text-end pe-4 fw-bold">&#8377;[[${#numbers.formatDecimal(totalOrderPrice, 1, 2)}]]</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div class="text-center mt-4 p-4">
+                                <a href="/user/orders" class="btn customizeButton proceed-btn px-4 py-2">
+                                    <i class="fas fa-credit-card me-2"></i> Proceed to Payment
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

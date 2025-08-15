@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base::Layout(~{::section})}">
+<head>
+<meta charset="UTF-8">
+<title>Contact Messages | SnapCart Admin</title>
+</head>
+<body>
+	<section>
+		<div class="container py-4">
+			<div class="dashboard-header shadow mb-4">
+				<div class="row align-items-center">
+					<div class="col-md-8">
+						<h2>
+							<i class="fas fa-envelope me-2"></i> Contact Messages
+						</h2>
+						<p class="mb-0">View and manage customer inquiries</p>
+					</div>
+					<div class="col-md-2 text-md-end">
+						<a href="/admin/" class="btn backBtn"> <i
+							class="fas fa-arrow-left me-1"></i> Dashboard
+						</a>
+						</div>
+					<div class="col-md-2 text-md-end">
+						<div
+							class="bg-white text-dark rounded-pill py-2 px-3 d-inline-block">
+							<span th:text="${'Total message: ' + totalMessages}"></span>
+						</div>
+					</div>
+					
+				</div>
+			</div>
+
+			<div class="card shadow">
+				<div class="card-body">
+					<div class="table-responsive">
+						<table class="table table-hover">
+							<thead class="table-light">
+								<tr>
+									<th>#</th>
+									<th>Name</th>
+									<th>Email</th>
+									<th>Phone</th>
+									<th>Message</th>
+									<th>Date</th>
+									<th>Actions</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr th:each="contact, stat : ${contacts}">
+									<td>[[${stat.count}]]</td>
+									<td>[[${contact.name}]]</td>
+									<td>[[${contact.email}]]</td>
+									<td>[[${contact.phone}]]</td>
+									<td><span
+										th:if="${contact.message != null and #strings.length(contact.message) > 100}"
+										th:attr="data-bs-toggle=tooltip"
+										th:data-bs-title="${contact.message}"
+										th:text="${#strings.substring(contact.message, 0, 30) + '...'}">
+									</span> <span
+										th:if="${contact.message != null and #strings.length(contact.message) <= 100}"
+										th:text="${contact.message}"> </span> <span
+										th:if="${contact.message == null}" class="text-muted">
+											No message </span></td>
+									<td
+										th:text="${#temporals.format(contact.createdAt, 'dd MMM yyyy')}"></td>
+									<td><a
+										th:href="@{'/admin/contacts/' + ${contact.id} + '/delete'}"
+										class="btn btn-sm btn-danger"
+										onclick="return confirm('Are you sure you want to delete this message?')">
+											<i class="fas fa-trash"></i>
+									</a></td>
+								</tr>
+								<tr th:if="${#lists.isEmpty(contacts)}">
+									<td colspan="7" class="text-center text-muted py-4">No
+										contact messages found</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</body>
+</html>

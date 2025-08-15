@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base::Layout(~{::section})}">
+<head>
+<meta charset="UTF-8">
+<title th:text="${product.title + ' | SnapCart'}">Product
+	Details | SnapCart</title>
+</head>
+<body>
+	<section>
+		<div class="container py-5">
+			<div th:if="${session.succMsg}"
+				class="alert alert-success alert-dismissible fade show text-center">
+				[[${session.succMsg}]]
+				<button type="button" class="btn-close" data-bs-dismiss="alert"
+					aria-label="Close"></button>
+				<th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+			</div>
+			<div th:if="${session.errorMsg}"
+				class="alert alert-danger alert-dismissible fade show text-center">
+				[[${session.errorMsg}]]
+				<button type="button" class="btn-close" data-bs-dismiss="alert"
+					aria-label="Close"></button>
+				<th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+			</div>
+
+			<div class="row g-4">
+				<div class="col-lg-6">
+					<div class="card product-card shadow-sm mb-4">
+						<div class="card-body p-4 text-center">
+							<div class="position-relative mb-3">
+								<img th:src="@{'/images/product/'+${product.image}}"
+									class="img-fluid rounded"
+									style="max-height: 400px; width: auto;"
+									th:alt="${product.title}"> <span
+									class="badge fs-6 bg-danger position-absolute top-0 end-0 m-2"
+									th:if="${product.discount > 0}">
+									[[${product.discount}]]% OFF </span>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-lg-6">
+					<div class="card product-card shadow-sm">
+						<div class="card-body p-4">
+							<div>
+								<h2 class="fw-bold mb-3" th:text="${product.title}">Product
+									Title</h2>
+
+								<div class="mb-4">
+									<h3 class="fw-bold" style="color: var(--primary);">
+										<i class="fas fa-rupee-sign"></i> [[${product.discountPrice}]]
+										<small
+											class="original-price fs-5 text-decoration-line-through text-secondary ms-2"
+											th:if="${product.discount > 0}"> <i
+											class="fas fa-rupee-sign"></i> [[${product.price}]]
+										</small>
+									</h3>
+									<span class="badge bg-success" th:if="${product.discount > 0}">
+										You save <i class="fas fa-rupee-sign"></i> [[${product.price -
+										product.discountPrice}]]
+									</span>
+								</div>
+
+								<div class="mb-4">
+									<p
+										th:class="${product.stock > 0} ? 'text-success fw-bold' : 'text-warning fw-bold'">
+										<i
+											th:class="${product.stock > 0} ? 'fas fa-check-circle' : 'fas fa-times-circle'"></i>
+										<span
+											th:text="${product.stock > 0} ? 'In Stock' : 'Out of Stock'"></span>
+									</p>
+								</div>
+
+								<div class="mb-4">
+									<h5 class="fw-bold mb-2">Description</h5>
+									<p class="text-muted" th:text="${product.description}">Product
+										description goes here.</p>
+								</div>
+
+								<div class="mb-4">
+									<h5 class="fw-bold mb-2">Product Details</h5>
+									<ul class="list-unstyled">
+										<li class="mb-2"><strong>Category:</strong>
+											[[${product.category}]]</li>
+										<li class="mb-2"><strong>Return Policy:</strong> 7 days
+											Replacement & Return</li>
+									</ul>
+								</div>
+								<div class="row g-3 mb-4 text-center">
+									<div class="col-md-4">
+										<div>
+											<i class="fas fa-truck delivery-icon text-primary fs-4"></i>
+											<p class="mb-0">Free Shipping</p>
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div>
+											<i class="fas fa-exchange-alt delivery-icon text-danger fs-4"></i>
+											<p class="mb-0">7-Day Returns</p>
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div>
+											<i class="fas fa-money-bill-wave delivery-icon text-success fs-4"></i>
+											<p class="mb-0">Cash On Delivery</p>
+										</div>
+									</div>
+								</div>
+								<div class="mt-4">
+									<th:block th:if="${product.stock > 0}">
+										<th:block th:if="${user == null}">
+											<a href="/signin" class="btn customizeButton py-2 px-4 w-100">
+												<i class="fas fa-shopping-cart me-2"></i> Add To Cart
+											</a>
+										</th:block>
+										<th:block th:unless="${user == null}">
+											<a
+												th:href="@{'/user/addCart?pid=' + ${product.id} + '&uid=' + ${user.id}}"
+												class="btn customizeButton py-2 px-4 w-100"> <i
+												class="fas fa-shopping-cart me-2"></i> Add To Cart
+											</a>
+										</th:block>
+									</th:block>
+									<th:block th:unless="${product.stock > 0}">
+										<button class="btn btn-warning py-2 px-4 w-100" disabled>
+											<i class="fas fa-exclamation-circle me-2"></i> Out of Stock
+										</button>
+									</th:block>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+	</section>
+</body>
+</html>

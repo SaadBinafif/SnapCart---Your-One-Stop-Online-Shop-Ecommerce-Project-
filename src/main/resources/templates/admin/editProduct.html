@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base::Layout(~{::section})}">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Product | SnapCart Admin</title>
+</head>
+<body>
+    <section class="login-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card shadow-lg border-0" style="border-radius: 12px;">
+                        <div class="card-header bg-white border-0 text-center py-4">
+                            <h4 class="fw-bold" style="color: var(--primary);">
+                                <i class="fas fa-edit me-2"></i>Edit Product
+                            </h4>
+                            
+                            <th:block th:if="${session.succMsg}">
+                                <div class="alert alert-success alert-dismissible fade show mt-3 mb-0" role="alert">
+                                    [[${session.succMsg}]]
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                                <th:block th:text="${@commonServiceImpl.removeSessionMessage}"></th:block>
+                            </th:block>
+                            <th:block th:if="${session.errorMsg}">
+                                <div class="alert alert-danger alert-dismissible fade show mt-3 mb-0" role="alert">
+                                    [[${session.errorMsg}]]
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                                <th:block th:text="${@commonServiceImpl.removeSessionMessage}"></th:block>
+                            </th:block>
+                        </div>
+                        
+                        <div class="card-body px-4 px-md-5">
+                            <form action="/admin/updateProduct" method="post" enctype="multipart/form-data">
+                                <input type="hidden" name="id" th:value="${product.id}">
+                                
+                                <div class="mb-4">
+                                    <label class="form-label fw-semibold">Product Title</label>
+                                    <input type="text" name="title" class="form-control" 
+                                           th:value="${product.title}" placeholder="Enter product title" required>
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <label class="form-label fw-semibold">Description</label>
+                                    <textarea rows="4" class="form-control" name="description" 
+                                              placeholder="Detailed product description" required>[[${product.description}]]</textarea>
+                                </div>
+                                
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Category</label>
+                                        <select class="form-select" name="category" required>
+                                            <option th:value="${product.category}">[[${product.category}]]</option>
+                                            <option th:each="c:${categories}" th:value="${c.name}">[[${c.name}]]</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 price-input">
+                                        <label class="form-label fw-semibold">Price</label>
+                                        <input type="number" name="price" class="form-control" 
+                                               th:value="${product.price}" placeholder="0.00" min="0" step="0.01" required>
+                                    </div>
+                                </div>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Discount (%)</label>
+                                        <input type="number" name="discount" class="form-control" 
+                                               th:value="${product.discount}" placeholder="0" min="0" max="100">
+                                    </div>
+                                    <div class="col-md-6 price-input">
+                                        <label class="form-label fw-semibold">Discounted Price</label>
+                                        <input type="number" class="form-control" 
+                                               th:value="${product.discountPrice}" readonly>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <label class="form-label fw-semibold">Status</label>
+                                    <div class="d-flex gap-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="isActive" 
+                                                   id="radioActive" value="true" th:checked="${product.isActive==true}">
+                                            <label class="form-check-label" for="radioActive">
+                                                <i class="fas fa-check-circle text-success me-1"></i> Active
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="isActive" 
+                                                   id="radioInactive" value="false" th:checked="${product.isActive==false}">
+                                            <label class="form-check-label" for="radioInactive">
+                                                <i class="fas fa-times-circle text-danger me-1"></i> Inactive
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Stock Quantity</label>
+                                        <input type="number" name="stock" class="form-control" 
+                                               th:value="${product.stock}" placeholder="0" min="0" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Product Image</label>
+                                        <input type="file" name="file" class="form-control" accept="image/*">
+                                        <small class="text-muted">Leave blank to keep current image</small>
+                                    </div>
+                                </div>
+                                
+                                <div class="text-center mb-4">
+                                    <img th:src="@{'/images/product/'+${product.image}}" class="product-preview">
+                                </div>
+                                
+                                <div class="d-grid mt-3">
+                                    <button type="submit" class="btn customizeButton py-2">
+                                        <i class="fas fa-save me-2"></i> Update Product
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base::Layout(~{::section})}">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${userType==1} ? 'User Management' : 'Admin Management'">SnapCart Admin</title>
+</head>
+<body>
+    <section>
+        <div class="container py-4">
+            <div class="dashboard-header shadow mb-4">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h2>
+                            <i class="fas fa-users me-2" th:if="${userType==1}"></i>
+                            <i class="fas fa-user-shield me-2" th:if="${userType==2}"></i>
+                            <span th:text="${userType==1} ? 'User Management' : 'Admin Management'"></span>
+                        </h2>
+                        <p class="mb-0">Manage your <span th:text="${userType==1} ? 'customer' : 'admin'"></span> accounts</p>
+                    </div>
+                    <div class="col-md-2 text-md-end">
+						<a href="/admin/" class="btn backBtn"> <i
+							class="fas fa-arrow-left me-1"></i> Dashboard
+						</a>
+						</div>
+                    <div class="col-md-2 text-md-end">
+                        <div class="bg-white text-dark rounded-pill py-2 px-3 d-inline-block">
+                            Total <span th:text="${userType == 1} ? 'Users' : 'Admins'"></span>: [[${totalUsers}]]
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card shadow border-0 user-card mt-5">
+                    <th:block th:if="${session.succMsg}">
+                        <div class="alert alert-success alert-dismissible fade show mt-3 mb-0" role="alert">
+                            [[${session.succMsg}]]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        <th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+                    </th:block>
+                    <th:block th:if="${session.errorMsg}">
+                        <div class="alert alert-danger alert-dismissible fade show mt-3 mb-0" role="alert">
+                            [[${session.errorMsg}]]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        <th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+                    </th:block>
+                </div>
+                
+               <div class="card shadow-lg">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-4">#</th>
+                                    <th>Profile</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Mobile</th>
+                                    <th>Address</th>
+                                    <th>Status</th>
+                                    <th class="text-end pe-4">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="u,c:${users}">
+                                    <th class="ps-4">[[${c.count}]]</th>
+                                    <td>
+                                        <img th:src="@{'/images/profileImg/'+${u.profileImage}}" 
+                                             class="profile-img" 
+                                             onerror="this.src='https://via.placeholder.com/60'">
+                                    </td>
+                                    <td>[[${u.name}]]</td>
+                                    <td><small class="text-muted">[[${u.email}]]</small></td>
+                                    <td>[[${u.mobileNumber}]]</td>
+                                    <td>
+                                        <span class="address-text" title="[[${u.address+','+u.city+','+u.state+','+u.pincode}]]">
+                                            [[${u.address+','+u.city+','+u.state+','+u.pincode}]]
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span th:classappend="${u.isEnable} ? 'status-badge status-active' : 'status-badge status-inactive'">
+                                            [[${u.isEnable} ? 'Active' : 'Inactive']]
+                                        </span>
+                                    </td>
+                                    <td class="text-end pe-4">
+                                        <a th:href="@{'/admin/updateSts?status=true&id='+${u.id}+'&type='+${userType}}"
+                                           class="btn btn-sm action-btn me-1" 
+                                           th:classappend="${u.isEnable} ? 'btn-success disabled' : 'btn-success'">
+                                            <i class="fas fa-check-circle me-1"></i> Active
+                                        </a>
+                                        <a th:href="@{'/admin/updateSts?status=false&id='+${u.id}+'&type='+${userType}}"
+                                           class="btn btn-sm action-btn" 
+                                           th:classappend="${!u.isEnable} ? 'btn-danger disabled' : 'btn-danger'">
+                                            <i class="fas fa-times-circle me-0"></i> Inactive
+                                        </a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

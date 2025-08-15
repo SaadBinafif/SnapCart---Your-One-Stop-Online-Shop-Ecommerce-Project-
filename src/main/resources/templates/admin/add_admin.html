@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base::Layout(~{::section})}">
+<head>
+<meta charset="UTF-8">
+<title>Add Admin | SnapCart</title>
+</head>
+<body>
+	<section class="add-product-section">
+		<div class="container py-5">
+			<div class="row justify-content-center">
+				<div class="col-lg-8">
+					<div class="card login-card shadow admin-card">
+						<div class="card-header bg-white border-0 text-center py-4">
+							<div class="dashboard-header shadow mb-0">
+								<div class="row align-items-center">
+									<div class="col-md-8">
+										<h3>
+											<i class="fas fa-user-shield me-2"></i>Add New Admin
+										</h3>
+										<p class="mb-0">Create a new administrator account</p>
+									</div>
+									<div class="col-md-4 text-md-end">
+										<a href="/admin/users?type=2" class="btn backBtn"> <i
+											class="fas fa-arrow-left me-1"></i> View Admin's
+										</a>
+									</div>
+								</div>
+							</div>
+
+							<th:block th:if="${session.succMsg}">
+								<div
+									class="alert alert-success alert-dismissible fade show mt-3 mb-0"
+									role="alert">
+									[[${session.succMsg}]]
+									<button type="button" class="btn-close" data-bs-dismiss="alert"
+										aria-label="Close"></button>
+								</div>
+								<th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+							</th:block>
+							<th:block th:if="${session.errorMsg}">
+								<div
+									class="alert alert-danger alert-dismissible fade show mt-3 mb-0"
+									role="alert">
+									[[${session.errorMsg}]]
+									<button type="button" class="btn-close" data-bs-dismiss="alert"
+										aria-label="Close"></button>
+								</div>
+								<th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+							</th:block>
+						</div>
+
+						<div class="card-body px-4 px-md-5 py-4">
+							<form action="/admin/save-admin" enctype="multipart/form-data"
+								method="post">
+								<div class="row g-3 mb-4">
+									<div class="col-md-6">
+										<label class="form-label fw-semibold">Full Name</label> <input
+											required class="form-control" name="name" type="text"
+											placeholder="Enter full name">
+									</div>
+									<div class="col-md-6">
+										<label class="form-label fw-semibold">Mobile Number</label> <input
+											required class="form-control" name="mobileNumber" type="tel"
+											placeholder="Enter 10-digit mobile number">
+									</div>
+								</div>
+
+								<div class="mb-4">
+									<label class="form-label fw-semibold">Email Address</label> <input
+										required class="form-control" name="email" type="email"
+										placeholder="example@snapcart.com">
+								</div>
+
+								<div class="row g-3 mb-4">
+									<div class="col-md-8">
+										<label class="form-label fw-semibold">Address</label> <input
+											required class="form-control" name="address" type="text"
+											placeholder="Street address">
+									</div>
+									<div class="col-md-4">
+										<label class="form-label fw-semibold">City</label> <input
+											required class="form-control" name="city" type="text"
+											placeholder="City">
+									</div>
+								</div>
+
+								<div class="row g-3 mb-4">
+									<div class="col-md-6">
+										<label class="form-label fw-semibold">State</label> <input
+											required class="form-control" name="state" type="text"
+											placeholder="State">
+									</div>
+									<div class="col-md-6">
+										<label class="form-label fw-semibold">Pincode</label> <input
+											required class="form-control" name="pincode" type="number"
+											placeholder="6-digit pincode">
+									</div>
+								</div>
+
+								<div class="row g-3 mb-4">
+									<div class="col-md-6 password-toggle">
+										<label class="form-label fw-semibold">Password</label> <input
+											required class="form-control" name="password" type="password"
+											placeholder="Create password">
+
+									</div>
+									<div class="col-md-6 password-toggle">
+										<label class="form-label fw-semibold">Confirm Password</label>
+										<input required class="form-control" name="cpassword"
+											type="password" placeholder="Confirm password">
+
+									</div>
+								</div>
+
+								<div class="mb-4">
+									<label class="form-label fw-semibold">Profile Image</label> <input
+										class="form-control" name="img" type="file" accept="image/*">
+									<small class="text-muted">JPEG or PNG (Max 2MB)</small>
+								</div>
+
+								<div class="d-grid mt-4">
+									<button type="submit" class="btn customizeButton py-2">
+										<i class="fas fa-user-plus me-2"></i> Register Admin
+									</button>
+								</div>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</body>
+</html>

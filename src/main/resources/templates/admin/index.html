@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base::Layout(~{::section})}">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard | SnapCart</title>
+</head>
+<body>
+	<section>
+		<div class="container py-4">
+			<div class="dashboard-header shadow">
+				<div class="row align-items-center">
+					<div class="col-md-8">
+						<h2>
+							<i class="fas fa-tachometer-alt me-2"></i> Admin Dashboard
+						</h2>
+						<p class="mb-0">Welcome back, Administrator! Here's what's
+							happening today.</p>
+					</div>
+					<div class="col-md-4 text-md-end">
+						<div
+							class="bg-white text-dark rounded-pill py-2 px-3 d-inline-block">
+							<i class="fas fa-calendar-day text-primary me-2"></i> <span
+								th:text="${#temporals.format(#temporals.createToday(), 'MMMM dd, yyyy')}"></span>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="quick-stats row g-4 mb-4">
+				<div class="col-md-3">
+					<div class="card stat-card border-left-primary shadow">
+						<div class="card-body">
+							<div class="d-flex justify-content-between">
+								<div class="count">
+									<h6 class="text-muted">Total Products</h6>
+									<h3 class="mb-0 fs-2">[[${totalProducts}]]</h3>
+								</div>
+								<div
+									class="icon-circle fs-2  text-primary d-flex align-items-center justify-content-center">
+									<i class="fas fa-box fa-lg"></i>
+								</div>
+
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-3">
+					<div class="card stat-card border-left-success shadow">
+						<div class="card-body">
+							<div class="d-flex justify-content-between">
+								<div class="count">
+									<h6 class="text-muted">Total Orders</h6>
+									<h3 class="mb-0">[[${totalOrders}]]</h3>
+								</div>
+								<div
+									class="icon-circle fs-2  text-success d-flex align-items-center justify-content-center">
+									<i class="fas fa-shopping-bag"></i>
+								</div>
+
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-3">
+					<div class="card stat-card border-left-warning shadow">
+						<div class="card-body">
+							<div class="d-flex justify-content-between">
+								<div class="count">
+									<h6 class="text-muted">Total Category</h6>
+									<h3 class="mb-0">[[${totalCategory}]]</h3>
+								</div>
+								<div
+									class="icon-circle fs-2  text-warning d-flex align-items-center justify-content-center">
+									<i class="fa-solid fa-list"></i>
+								</div>
+
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-3">
+					<div class="card stat-card border-left-danger shadow">
+						<div class="card-body">
+							<div class="d-flex justify-content-between">
+								<div class="count">
+									<h6 class="text-muted">New Messages</h6>
+									<h3 class="mb-0">[[${unreadMessagesCount}]]</h3>
+								</div>
+								<div
+									class="icon-circle fs-2 text-danger d-flex align-items-center justify-content-center">
+									<i class="fas fa-envelope"></i>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="row justify-content-center g-4">
+				<div class="col-md-4 col-lg-3">
+					<a href="/admin/loadAddProduct" class="text-decoration-none">
+						<div class="card dashboard-card bg-light">
+							<div class="card-body text-center py-4">
+								<i class="fa-solid fa-square-plus card-icon text-danger"></i>
+								<h4 class="card-title">Add Product</h4>
+								<p class="text-muted small">Add new products to your store</p>
+							</div>
+						</div>
+					</a>
+				</div>
+
+				<div class="col-md-4 col-lg-3">
+					<a href="/admin/category" class="text-decoration-none">
+						<div class="card dashboard-card bg-light">
+							<div class="card-body text-center py-4">
+								<i class="fa-solid fa-list card-icon text-warning"></i>
+								<h4 class="card-title">Categories</h4>
+								<p class="text-muted small">Manage product categories</p>
+							</div>
+						</div>
+					</a>
+				</div>
+
+				<div class="col-md-4 col-lg-3">
+					<a href="/admin/products" class="text-decoration-none">
+						<div class="card dashboard-card bg-light">
+							<div class="card-body text-center py-4">
+								<i class="fa-solid fa-table-list card-icon text-success"></i>
+								<h4 class="card-title">View Products</h4>
+								<p class="text-muted small">Manage all products</p>
+							</div>
+						</div>
+					</a>
+				</div>
+
+				<div class="col-md-4 col-lg-3">
+					<a href="/admin/orders" class="text-decoration-none">
+						<div class="card dashboard-card bg-light">
+							<div class="card-body text-center py-4">
+								<i class="fa-solid fa-box-open card-icon text-primary"></i>
+								<h4 class="card-title">Orders</h4>
+								<p class="text-muted small">View and manage orders</p>
+							</div>
+						</div>
+					</a>
+				</div>
+
+				<div class="col-md-4 col-lg-3">
+					<a href="/admin/users?type=1" class="text-decoration-none">
+						<div class="card dashboard-card bg-light">
+							<div class="card-body text-center py-4">
+								<i class="fa-solid fa-circle-user card-icon text-info"></i>
+								<h4 class="card-title">Users</h4>
+								<p class="text-muted small">Manage customer accounts</p>
+							</div>
+						</div>
+					</a>
+				</div>
+
+				<div class="col-md-4 col-lg-3">
+					<a href="/admin/add-admin" class="text-decoration-none">
+						<div class="card dashboard-card bg-light">
+							<div class="card-body text-center py-4">
+								<i class="fa-solid fa-user-plus card-icon text-danger"></i>
+								<h4 class="card-title">Add Admin</h4>
+								<p class="text-muted small">Create new admin accounts</p>
+							</div>
+						</div>
+					</a>
+				</div>
+
+				<div class="col-md-4 col-lg-3">
+					<a href="/admin/users?type=2" class="text-decoration-none">
+						<div class="card dashboard-card bg-light">
+							<div class="card-body text-center py-4">
+								<i class="fa-solid fa-circle-user card-icon text-success"></i>
+								<h4 class="card-title">Admins</h4>
+								<p class="text-muted small">Manage admin accounts</p>
+							</div>
+						</div>
+					</a>
+				</div>
+
+				<div class="col-md-4 col-lg-3">
+					<a href="/admin/contacts" class="text-decoration-none">
+						<div class="card dashboard-card bg-light">
+							<div class="card-body text-center py-4">
+								<i class="fa-solid fa-envelope card-icon text-warning"></i>
+								<h4 class="card-title">Contact Messages</h4>
+								<p class="text-muted small">View customer inquiries</p>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+
+
+		</div>
+	</section>
+</body>
+</html>

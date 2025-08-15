@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base::Layout(~{::section})}">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout | SnapCart</title>
+</head>
+<body>
+    <section>
+        <div class="container py-5">
+            <form action="/user/save-order" method="post" id="orders" novalidate>
+                <div class="row g-4">
+                    <div class="col-lg-6 ">
+                        <div class="login-card checkout-card p-4">
+                            <h4 class="section-title text-center">
+                                <i class="fas fa-map-marker-alt me-2"></i>Billing Address
+                            </h4>
+                            
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">First Name</label>
+                                    <input type="text" name="firstName" required
+                                           class="form-control" placeholder="Enter first name">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Last Name</label>
+                                    <input type="text" name="lastName" required
+                                           class="form-control" placeholder="Enter last name">
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Email</label>
+                                    <input type="email" name="email" required
+                                           class="form-control" placeholder="your@email.com">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Mobile Number</label>
+                                    <input type="tel" name="mobileNo" required
+                                           class="form-control" placeholder="10-digit mobile number">
+                                </div>
+                                
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Address</label>
+                                    <input type="text" name="address" required
+                                           class="form-control" placeholder="Street address">
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">City</label>
+                                    <input type="text" name="city" required
+                                           class="form-control" placeholder="City">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">State</label>
+                                    <input type="text" name="state" required
+                                           class="form-control" placeholder="State">
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Pincode</label>
+                                    <input type="number" name="pincode" required
+                                           class="form-control" placeholder="6-digit pincode">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            
+                    <div class="col-lg-6">
+                        <div class="checkout-card p-4 mb-4">
+                            <h4 class="section-title text-center">
+                                <i class="fas fa-receipt me-2"></i>Order Summary
+                            </h4>
+                            
+                            <table class="table price-table">
+                                <tbody>
+                                    <tr>
+                                        <td>Subtotal</td>
+                                        <td class="text-end">&#8377; [[${#numbers.formatDecimal(orderPrice, 1, 2)}]]</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Delivery Fee</td>
+                                        <td class="text-end">&#8377; 250.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Tax</td>
+                                        <td class="text-end">&#8377; 100.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">Total Price</td>
+                                        <td class="text-end fw-bold">&#8377; [[${#numbers.formatDecimal(totalOrderPrice, 1, 2)}]]</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="payment-card p-4">
+                            <h5 class="fw-semibold mb-4">
+                                <i class="fas fa-credit-card me-2"></i>Payment Method
+                            </h5>
+                            
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold">Select Payment Type</label>
+                                <select required name="paymentType" class="form-select">
+                                    <option value="" disabled selected>-- Select Payment --</option>
+                                    <option value="COD">Cash On Delivery</option>
+                                    <option value="ONLINE">Online Payment</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="btn customizeButton place-order-btn w-100 py-2">
+                                <i class="fas fa-shopping-bag me-2"></i> Place Order
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+</body>
+</html>

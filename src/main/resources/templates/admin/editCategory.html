@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base::Layout(~{::section})}">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Category | SnapCart Admin</title>
+    <style>
+        
+    </style>
+</head>
+<body>
+    <section class="login-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-6 col-lg-5">
+                    <div class="card shadow-lg border-0" style="border-radius: 12px;">
+                        <div class="card-header bg-white border-0 text-center mt-2">
+                            <h4 class="fw-bold" style="color: var(--primary);">
+                                <i class="fas fa-edit me-2"></i>Edit Category
+                            </h4>
+                            
+                            <th:block th:if="${session.succMsg}">
+                                <div class="alert alert-success alert-dismissible fade show mt-3 mb-0" role="alert">
+                                    [[${session.succMsg}]]
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                                <th:block th:text="${@commonServiceImpl.removeSessionMessage}"></th:block>
+                            </th:block>
+                            <th:block th:if="${session.errorMsg}">
+                                <div class="alert alert-danger alert-dismissible fade show mt-3 mb-0" role="alert">
+                                    [[${session.errorMsg}]]
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                                <th:block th:text="${@commonServiceImpl.removeSessionMessage}"></th:block>
+                            </th:block>
+                        </div>
+                        
+                        <div class="card-body px-4  py-4">
+                            <form action="/admin/updateCategory" method="post" enctype="multipart/form-data">
+                                <input type="hidden" name="id" th:value="${category.id}">
+                                
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Category Name</label>
+                                    <input type="text" name="name" class="form-control" 
+                                           th:value="${category.name}" placeholder="e.g., Electronics" required>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Status</label>
+                                    <div class="d-flex gap-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="isActive" 
+                                                   id="radioActive" value="true" th:checked="${category.isActive==true}">
+                                            <label class="form-check-label" for="radioActive">
+                                                <i class="fas fa-check-circle text-success me-1"></i> Active
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="isActive" 
+                                                   id="radioInactive" value="false" th:checked="${category.isActive==false}">
+                                            <label class="form-check-label" for="radioInactive">
+                                                <i class="fas fa-times-circle text-danger me-1"></i> Inactive
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Category Image</label>
+                                    <img th:src="@{'/images/category/'+${category.imageName}}" 
+                                         class="category-preview">
+                                    <input type="file" name="file" class="form-control" accept="image/*">
+                                    <small class="text-muted">Leave blank to keep current image</small>
+                                </div>
+                                
+                                <button type="submit" class="btn customizeButton w-100 py-2 mt-3">
+                                    <i class="fas fa-save me-2"></i> Update Category
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
